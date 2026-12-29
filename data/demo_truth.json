@@ -1,0 +1,603 @@
+{
+  "note-001": {
+    "current_medications": [
+      "prednisone"
+    ],
+    "stopped_medications": [
+      "levothyroxine"
+    ],
+    "allergies": [],
+    "follow_up_days": 5
+  },
+  "note-002": {
+    "current_medications": [
+      "amlodipine",
+      "omeprazole"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "latex"
+    ],
+    "follow_up_days": 10
+  },
+  "note-003": {
+    "current_medications": [
+      "atorvastatin"
+    ],
+    "stopped_medications": [
+      "omeprazole",
+      "prednisone"
+    ],
+    "allergies": [],
+    "follow_up_days": 35
+  },
+  "note-004": {
+    "current_medications": [
+      "losartan"
+    ],
+    "stopped_medications": [
+      "levothyroxine"
+    ],
+    "allergies": [
+      "sulfa"
+    ],
+    "follow_up_days": 60
+  },
+  "note-005": {
+    "current_medications": [
+      "atorvastatin"
+    ],
+    "stopped_medications": [],
+    "allergies": [],
+    "follow_up_days": 120
+  },
+  "note-006": {
+    "current_medications": [
+      "ibuprofen",
+      "losartan",
+      "penicillin"
+    ],
+    "stopped_medications": [
+      "albuterol",
+      "atorvastatin"
+    ],
+    "allergies": [],
+    "follow_up_days": 180
+  },
+  "note-007": {
+    "current_medications": [
+      "amlodipine",
+      "warfarin"
+    ],
+    "stopped_medications": [
+      "penicillin"
+    ],
+    "allergies": [
+      "latex",
+      "peanuts"
+    ],
+    "follow_up_days": 42
+  },
+  "note-008": {
+    "current_medications": [
+      "levothyroxine"
+    ],
+    "stopped_medications": [
+      "ibuprofen"
+    ],
+    "allergies": [
+      "codeine"
+    ],
+    "follow_up_days": 21
+  },
+  "note-009": {
+    "current_medications": [
+      "codeine"
+    ],
+    "stopped_medications": [
+      "amoxicillin",
+      "penicillin"
+    ],
+    "allergies": [
+      "ibuprofen",
+      "peanuts"
+    ],
+    "follow_up_days": 14
+  },
+  "note-010": {
+    "current_medications": [
+      "atorvastatin"
+    ],
+    "stopped_medications": [
+      "sertraline"
+    ],
+    "allergies": [
+      "peanuts"
+    ],
+    "follow_up_days": 180
+  },
+  "note-011": {
+    "current_medications": [
+      "amlodipine"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "codeine",
+      "sulfa"
+    ],
+    "follow_up_days": 10
+  },
+  "note-012": {
+    "current_medications": [
+      "atorvastatin",
+      "levothyroxine",
+      "lisinopril",
+      "losartan"
+    ],
+    "stopped_medications": [
+      "albuterol",
+      "amlodipine",
+      "penicillin"
+    ],
+    "allergies": [],
+    "follow_up_days": 35
+  },
+  "note-013": {
+    "current_medications": [
+      "ibuprofen",
+      "losartan"
+    ],
+    "stopped_medications": [
+      "atorvastatin"
+    ],
+    "allergies": [],
+    "follow_up_days": 5
+  },
+  "note-014": {
+    "current_medications": [
+      "warfarin"
+    ],
+    "stopped_medications": [
+      "atorvastatin"
+    ],
+    "allergies": [
+      "peanuts",
+      "sulfa"
+    ],
+    "follow_up_days": 14
+  },
+  "note-015": {
+    "current_medications": [
+      "aspirin",
+      "lisinopril",
+      "prednisone"
+    ],
+    "stopped_medications": [
+      "metformin"
+    ],
+    "allergies": [
+      "ibuprofen"
+    ],
+    "follow_up_days": null
+  },
+  "note-016": {
+    "current_medications": [
+      "amlodipine",
+      "losartan",
+      "prednisone"
+    ],
+    "stopped_medications": [
+      "albuterol",
+      "penicillin"
+    ],
+    "allergies": [],
+    "follow_up_days": 90
+  },
+  "note-017": {
+    "current_medications": [
+      "ibuprofen",
+      "levothyroxine",
+      "lisinopril",
+      "omeprazole"
+    ],
+    "stopped_medications": [
+      "aspirin",
+      "sertraline"
+    ],
+    "allergies": [],
+    "follow_up_days": 180
+  },
+  "note-018": {
+    "current_medications": [
+      "aspirin",
+      "ibuprofen"
+    ],
+    "stopped_medications": [],
+    "allergies": [],
+    "follow_up_days": null
+  },
+  "note-019": {
+    "current_medications": [
+      "aspirin"
+    ],
+    "stopped_medications": [
+      "ibuprofen"
+    ],
+    "allergies": [
+      "codeine",
+      "sulfa"
+    ],
+    "follow_up_days": 10
+  },
+  "note-020": {
+    "current_medications": [
+      "metformin"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "penicillin"
+    ],
+    "follow_up_days": 5
+  },
+  "note-021": {
+    "current_medications": [
+      "ibuprofen",
+      "losartan"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "sulfa"
+    ],
+    "follow_up_days": 10
+  },
+  "note-022": {
+    "current_medications": [
+      "amlodipine",
+      "ibuprofen",
+      "prednisone"
+    ],
+    "stopped_medications": [
+      "codeine",
+      "omeprazole",
+      "sertraline"
+    ],
+    "allergies": [],
+    "follow_up_days": 60
+  },
+  "note-023": {
+    "current_medications": [
+      "aspirin",
+      "codeine"
+    ],
+    "stopped_medications": [
+      "metformin"
+    ],
+    "allergies": [],
+    "follow_up_days": 10
+  },
+  "note-024": {
+    "current_medications": [
+      "atorvastatin",
+      "levothyroxine"
+    ],
+    "stopped_medications": [
+      "omeprazole",
+      "prednisone"
+    ],
+    "allergies": [
+      "aspirin",
+      "codeine"
+    ],
+    "follow_up_days": 28
+  },
+  "note-025": {
+    "current_medications": [
+      "warfarin"
+    ],
+    "stopped_medications": [
+      "ibuprofen"
+    ],
+    "allergies": [
+      "aspirin"
+    ],
+    "follow_up_days": null
+  },
+  "note-026": {
+    "current_medications": [
+      "aspirin",
+      "atorvastatin",
+      "codeine",
+      "warfarin"
+    ],
+    "stopped_medications": [
+      "amlodipine",
+      "ibuprofen"
+    ],
+    "allergies": [],
+    "follow_up_days": 28
+  },
+  "note-027": {
+    "current_medications": [
+      "sertraline"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "ibuprofen"
+    ],
+    "follow_up_days": 35
+  },
+  "note-028": {
+    "current_medications": [
+      "amoxicillin",
+      "metformin",
+      "sertraline"
+    ],
+    "stopped_medications": [
+      "penicillin"
+    ],
+    "allergies": [
+      "ibuprofen"
+    ],
+    "follow_up_days": null
+  },
+  "note-029": {
+    "current_medications": [
+      "amoxicillin"
+    ],
+    "stopped_medications": [
+      "sertraline"
+    ],
+    "allergies": [
+      "codeine",
+      "ibuprofen"
+    ],
+    "follow_up_days": 180
+  },
+  "note-030": {
+    "current_medications": [
+      "amlodipine",
+      "penicillin"
+    ],
+    "stopped_medications": [
+      "aspirin"
+    ],
+    "allergies": [],
+    "follow_up_days": 5
+  },
+  "note-031": {
+    "current_medications": [
+      "albuterol"
+    ],
+    "stopped_medications": [],
+    "allergies": [],
+    "follow_up_days": 42
+  },
+  "note-032": {
+    "current_medications": [
+      "albuterol",
+      "amoxicillin"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "codeine"
+    ],
+    "follow_up_days": 5
+  },
+  "note-033": {
+    "current_medications": [
+      "levothyroxine",
+      "warfarin"
+    ],
+    "stopped_medications": [
+      "gabapentin",
+      "ibuprofen"
+    ],
+    "allergies": [
+      "latex",
+      "peanuts"
+    ],
+    "follow_up_days": 14
+  },
+  "note-034": {
+    "current_medications": [
+      "metformin",
+      "omeprazole",
+      "warfarin"
+    ],
+    "stopped_medications": [],
+    "allergies": [],
+    "follow_up_days": 14
+  },
+  "note-035": {
+    "current_medications": [
+      "ibuprofen"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "latex",
+      "sulfa"
+    ],
+    "follow_up_days": null
+  },
+  "note-036": {
+    "current_medications": [
+      "gabapentin",
+      "warfarin"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "peanuts",
+      "penicillin"
+    ],
+    "follow_up_days": 90
+  },
+  "note-037": {
+    "current_medications": [
+      "atorvastatin",
+      "codeine",
+      "gabapentin"
+    ],
+    "stopped_medications": [
+      "lisinopril",
+      "warfarin"
+    ],
+    "allergies": [
+      "aspirin",
+      "peanuts"
+    ],
+    "follow_up_days": 10
+  },
+  "note-038": {
+    "current_medications": [
+      "albuterol",
+      "metformin"
+    ],
+    "stopped_medications": [
+      "lisinopril",
+      "warfarin"
+    ],
+    "allergies": [
+      "ibuprofen"
+    ],
+    "follow_up_days": 90
+  },
+  "note-039": {
+    "current_medications": [
+      "levothyroxine",
+      "prednisone"
+    ],
+    "stopped_medications": [
+      "ibuprofen"
+    ],
+    "allergies": [],
+    "follow_up_days": 14
+  },
+  "note-040": {
+    "current_medications": [
+      "codeine",
+      "gabapentin",
+      "levothyroxine"
+    ],
+    "stopped_medications": [
+      "albuterol"
+    ],
+    "allergies": [],
+    "follow_up_days": 35
+  },
+  "note-041": {
+    "current_medications": [
+      "amoxicillin"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "codeine",
+      "peanuts"
+    ],
+    "follow_up_days": 180
+  },
+  "note-042": {
+    "current_medications": [
+      "amoxicillin",
+      "omeprazole"
+    ],
+    "stopped_medications": [
+      "losartan"
+    ],
+    "allergies": [],
+    "follow_up_days": 21
+  },
+  "note-043": {
+    "current_medications": [
+      "aspirin",
+      "ibuprofen"
+    ],
+    "stopped_medications": [
+      "levothyroxine"
+    ],
+    "allergies": [],
+    "follow_up_days": null
+  },
+  "note-044": {
+    "current_medications": [
+      "metformin"
+    ],
+    "stopped_medications": [
+      "amlodipine",
+      "codeine"
+    ],
+    "allergies": [
+      "ibuprofen",
+      "penicillin"
+    ],
+    "follow_up_days": 150
+  },
+  "note-045": {
+    "current_medications": [
+      "levothyroxine",
+      "penicillin"
+    ],
+    "stopped_medications": [
+      "amlodipine"
+    ],
+    "allergies": [
+      "aspirin"
+    ],
+    "follow_up_days": 21
+  },
+  "note-046": {
+    "current_medications": [
+      "codeine",
+      "ibuprofen",
+      "levothyroxine",
+      "sertraline"
+    ],
+    "stopped_medications": [
+      "omeprazole",
+      "penicillin"
+    ],
+    "allergies": [],
+    "follow_up_days": 5
+  },
+  "note-047": {
+    "current_medications": [
+      "atorvastatin",
+      "sertraline"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "latex"
+    ],
+    "follow_up_days": 10
+  },
+  "note-048": {
+    "current_medications": [
+      "levothyroxine"
+    ],
+    "stopped_medications": [
+      "penicillin"
+    ],
+    "allergies": [],
+    "follow_up_days": 35
+  },
+  "note-049": {
+    "current_medications": [
+      "metformin"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "sulfa"
+    ],
+    "follow_up_days": 14
+  },
+  "note-050": {
+    "current_medications": [
+      "gabapentin",
+      "ibuprofen"
+    ],
+    "stopped_medications": [],
+    "allergies": [
+      "peanuts"
+    ],
+    "follow_up_days": null
+  }
+}

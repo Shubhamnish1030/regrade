@@ -1,0 +1,202 @@
+[
+  {
+    "id": "note-001",
+    "text": "Clinic note #1 (made-up practice data)\n58-year-old male. Here with heartburn for 3 weeks.\nPrednisone 5 mg daily, tolerating it well. Stopped levothyroxine in January due to no benefit. Patient asked about sertraline but it was not prescribed.\nNo known drug allergies.\nFollow up in 5 days."
+  },
+  {
+    "id": "note-002",
+    "text": "Clinic note #2 (made-up practice data)\n55-year-old female. Here with back pain for 1 week.\nContinues on omeprazole. Currently taking amlodipine 20 mg. Brother takes gabapentin for a long-term condition.\nAllergic to latex (rash).\nFollow up in 10 days."
+  },
+  {
+    "id": "note-003",
+    "text": "Clinic note #3 (made-up practice data)\n29-year-old male. Here with tiredness for 4 weeks.\nNo longer on omeprazole. Continues on atorvastatin. Prednisone was discontinued at the last visit.\nDenies any allergies.\nReturn in 5 weeks for review."
+  },
+  {
+    "id": "note-004",
+    "text": "Clinic note #4 (made-up practice data)\n64-year-old female. Here with knee pain for 1 week.\nStopped levothyroxine in May due to dizziness. Currently taking losartan 50 mg.\nReports a sulfa allergy.\nReturn in 2 months for review."
+  },
+  {
+    "id": "note-005",
+    "text": "Clinic note #5 (made-up practice data)\n33-year-old male. Here with back pain for 3 weeks.\nContinues on atorvastatin.\nDenies any allergies.\nFollow up in 4 months."
+  },
+  {
+    "id": "note-006",
+    "text": "Clinic note #6 (made-up practice data)\n52-year-old female. Here with a cough for 3 weeks.\nIbuprofen 10 mg daily, tolerating it well. Continues on losartan. Currently taking penicillin 100 mg. No longer on albuterol. Stopped atorvastatin in March due to no benefit.\nDenies any allergies.\nReturn in 6 months for review."
+  },
+  {
+    "id": "note-007",
+    "text": "Clinic note #7 (made-up practice data)\n25-year-old male. Here with heartburn for 1 week.\nPatient asked about aspirin but it was not prescribed. Warfarin 50 mg daily, tolerating it well. No longer on penicillin. Discussed starting codeine if there is no improvement. Amlodipine 5 mg daily, tolerating it well.\nAllergies: peanuts, latex.\nFollow up in 6 weeks."
+  },
+  {
+    "id": "note-008",
+    "text": "Clinic note #8 (made-up practice data)\n70-year-old male. Here with headaches for 1 week.\nNo longer on ibuprofen. Continues on levothyroxine.\nAllergic to codeine (rash).\nRecheck after 3 weeks."
+  },
+  {
+    "id": "note-009",
+    "text": "Clinic note #9 (made-up practice data)\n44-year-old male. Here with tiredness for 2 weeks.\nCodeine 20 mg daily, tolerating it well. Stopped penicillin in September due to no benefit. Amoxicillin was discontinued at the last visit.\nAllergies: ibuprofen, peanuts.\nReturn in 2 weeks for review."
+  },
+  {
+    "id": "note-010",
+    "text": "Clinic note #10 (made-up practice data)\n56-year-old male. Here with knee pain for 1 week.\nCurrently taking atorvastatin 500 mg. Discussed starting prednisone if there is no improvement. Sertraline was discontinued at the last visit.\nAllergic to peanuts (rash).\nReturn in 6 months for review."
+  },
+  {
+    "id": "note-011",
+    "text": "Clinic note #11 (made-up practice data)\n45-year-old female. Here with heartburn for 3 weeks.\nMother takes atorvastatin for a long-term condition. Amlodipine 5 mg daily, tolerating it well.\nAllergies: sulfa, codeine.\nFollow up in 10 days."
+  },
+  {
+    "id": "note-012",
+    "text": "Clinic note #12 (made-up practice data)\n77-year-old male. Here with a cough for 1 week.\nContinues on lisinopril. Continues on levothyroxine. Switched from penicillin to atorvastatin last month. Currently taking losartan 5 mg. Amlodipine was discontinued at the last visit. No longer on albuterol.\nDenies any allergies.\nFollow up in 5 weeks."
+  },
+  {
+    "id": "note-013",
+    "text": "Clinic note #13 (made-up practice data)\n49-year-old male. Here with headaches for 3 weeks.\nBrother takes metformin for a long-term condition. Atorvastatin was discontinued at the last visit. Continues on losartan. Ibuprofen 20 mg daily, tolerating it well.\nDenies any allergies.\nFollow up in 5 days."
+  },
+  {
+    "id": "note-014",
+    "text": "Clinic note #14 (made-up practice data)\n64-year-old female. Here with tiredness for 1 week.\nStopped atorvastatin in November due to no benefit. Warfarin 100 mg daily, tolerating it well.\nAllergies: sulfa, peanuts.\nFollow up in 2 weeks."
+  },
+  {
+    "id": "note-015",
+    "text": "Clinic note #15 (made-up practice data)\n24-year-old female. Here with tiredness for 1 week.\nStopped metformin in July due to muscle pain. Currently taking prednisone 500 mg. Continues on aspirin. Currently taking lisinopril 5 mg.\nReports a ibuprofen allergy.\nNo follow-up needed."
+  },
+  {
+    "id": "note-016",
+    "text": "Clinic note #16 (made-up practice data)\n55-year-old female. Here with headaches for 4 weeks.\nSwitched from penicillin to prednisone last month. Continues on amlodipine. Continues on losartan. Stopped albuterol in July due to stomach upset. Brother takes warfarin for a long-term condition. Patient asked about levothyroxine but it was not prescribed.\nDenies any allergies.\nFollow up in 3 months."
+  },
+  {
+    "id": "note-017",
+    "text": "Clinic note #17 (made-up practice data)\n37-year-old male. Here with back pain for 1 week.\nContinues on levothyroxine. Discussed starting amoxicillin if there is no improvement. Switched from aspirin to lisinopril last month. Sertraline was discontinued at the last visit. Continues on omeprazole. Continues on ibuprofen.\nDenies any allergies.\nRecheck after 6 months."
+  },
+  {
+    "id": "note-018",
+    "text": "Clinic note #18 (made-up practice data)\n59-year-old male. Here with headaches for 4 weeks.\nAspirin 50 mg daily, tolerating it well. Ibuprofen 500 mg daily, tolerating it well.\nNo known drug allergies.\nReturn only if symptoms come back."
+  },
+  {
+    "id": "note-019",
+    "text": "Clinic note #19 (made-up practice data)\n65-year-old female. Here with headaches for 4 weeks.\nDiscussed starting atorvastatin if there is no improvement. Continues on aspirin. Stopped ibuprofen in November due to no benefit.\nAllergies: sulfa, codeine.\nReturn in 10 days for review."
+  },
+  {
+    "id": "note-020",
+    "text": "Clinic note #20 (made-up practice data)\n65-year-old female. Here with back pain for 2 weeks.\nMetformin 10 mg daily, tolerating it well.\nAllergic to penicillin (rash).\nFollow up in 5 days."
+  },
+  {
+    "id": "note-021",
+    "text": "Clinic note #21 (made-up practice data)\n38-year-old female. Here with back pain for 1 week.\nIbuprofen 50 mg daily, tolerating it well. Sister takes albuterol for a long-term condition. Losartan 20 mg daily, tolerating it well.\nReports a sulfa allergy.\nReturn in 10 days for review."
+  },
+  {
+    "id": "note-022",
+    "text": "Clinic note #22 (made-up practice data)\n45-year-old male. Here with back pain for 2 weeks.\nDiscussed starting metformin if there is no improvement. Switched from sertraline to amlodipine last month. Omeprazole was discontinued at the last visit. Continues on prednisone. No longer on codeine. Continues on ibuprofen.\nDenies any allergies.\nFollow up in 2 months."
+  },
+  {
+    "id": "note-023",
+    "text": "Clinic note #23 (made-up practice data)\n75-year-old male. Here with knee pain for 3 weeks.\nDiscussed starting prednisone if there is no improvement. Continues on aspirin. Stopped metformin in July due to dizziness. Codeine 5 mg daily, tolerating it well. Sister takes levothyroxine for a long-term condition.\nDenies any allergies.\nFollow up in 10 days."
+  },
+  {
+    "id": "note-024",
+    "text": "Clinic note #24 (made-up practice data)\n56-year-old male. Here with knee pain for 4 weeks.\nPrednisone was discontinued at the last visit. Continues on atorvastatin. Discussed starting aspirin if there is no improvement. Switched from omeprazole to levothyroxine last month.\nAllergies: codeine, aspirin.\nFollow up in 4 weeks."
+  },
+  {
+    "id": "note-025",
+    "text": "Clinic note #25 (made-up practice data)\n47-year-old female. Here with knee pain for 3 weeks.\nStopped ibuprofen in March due to stomach upset. Continues on warfarin.\nReports a aspirin allergy.\nReturn only if symptoms come back."
+  },
+  {
+    "id": "note-026",
+    "text": "Clinic note #26 (made-up practice data)\n26-year-old male. Here with a cough for 3 weeks.\nFather takes levothyroxine for a long-term condition. Continues on aspirin. Switched from ibuprofen to codeine last month. Continues on atorvastatin. Stopped amlodipine in January due to a dry cough. Currently taking warfarin 5 mg.\nDenies any allergies.\nFollow up in 4 weeks."
+  },
+  {
+    "id": "note-027",
+    "text": "Clinic note #27 (made-up practice data)\n79-year-old female. Here with tiredness for 2 weeks.\nSertraline 500 mg daily, tolerating it well. Father takes metformin for a long-term condition.\nAllergic to ibuprofen (rash).\nFollow up in 5 weeks."
+  },
+  {
+    "id": "note-028",
+    "text": "Clinic note #28 (made-up practice data)\n29-year-old male. Here with heartburn for 2 weeks.\nSister takes atorvastatin for a long-term condition. No longer on penicillin. Amoxicillin 5 mg daily, tolerating it well. Currently taking metformin 100 mg. Sertraline 20 mg daily, tolerating it well.\nAllergic to ibuprofen (rash).\nReturn only if symptoms come back."
+  },
+  {
+    "id": "note-029",
+    "text": "Clinic note #29 (made-up practice data)\n35-year-old male. Here with heartburn for 1 week.\nCurrently taking amoxicillin 100 mg. No longer on sertraline.\nAllergies: codeine, ibuprofen.\nReturn in 6 months for review."
+  },
+  {
+    "id": "note-030",
+    "text": "Clinic note #30 (made-up practice data)\n42-year-old male. Here with a cough for 2 weeks.\nBrother takes warfarin for a long-term condition. Switched from aspirin to amlodipine last month. Penicillin 100 mg daily, tolerating it well.\nNo known drug allergies.\nReturn in 5 days for review."
+  },
+  {
+    "id": "note-031",
+    "text": "Clinic note #31 (made-up practice data)\n68-year-old male. Here with heartburn for 3 weeks.\nContinues on albuterol. Brother takes losartan for a long-term condition.\nNo known drug allergies.\nRecheck after 6 weeks."
+  },
+  {
+    "id": "note-032",
+    "text": "Clinic note #32 (made-up practice data)\n43-year-old male. Here with heartburn for 3 weeks.\nCurrently taking albuterol 20 mg. Sister takes levothyroxine for a long-term condition. Amoxicillin 100 mg daily, tolerating it well.\nAllergic to codeine (rash).\nReturn in 5 days for review."
+  },
+  {
+    "id": "note-033",
+    "text": "Clinic note #33 (made-up practice data)\n58-year-old male. Here with knee pain for 4 weeks.\nWarfarin 10 mg daily, tolerating it well. Stopped ibuprofen in July due to a dry cough. Switched from gabapentin to levothyroxine last month.\nAllergies: peanuts, latex.\nFollow up in 2 weeks."
+  },
+  {
+    "id": "note-034",
+    "text": "Clinic note #34 (made-up practice data)\n68-year-old female. Here with headaches for 1 week.\nOmeprazole 5 mg daily, tolerating it well. Metformin 500 mg daily, tolerating it well. Continues on warfarin. Patient asked about amoxicillin but it was not prescribed.\nDenies any allergies.\nRecheck after 2 weeks."
+  },
+  {
+    "id": "note-035",
+    "text": "Clinic note #35 (made-up practice data)\n78-year-old male. Here with back pain for 4 weeks.\nIbuprofen 20 mg daily, tolerating it well.\nAllergies: latex, sulfa.\nNo follow-up needed."
+  },
+  {
+    "id": "note-036",
+    "text": "Clinic note #36 (made-up practice data)\n31-year-old male. Here with back pain for 1 week.\nDiscussed starting amoxicillin if there is no improvement. Currently taking warfarin 10 mg. Currently taking gabapentin 5 mg.\nAllergies: peanuts, penicillin.\nFollow up in 3 months."
+  },
+  {
+    "id": "note-037",
+    "text": "Clinic note #37 (made-up practice data)\n57-year-old male. Here with a cough for 3 weeks.\nSwitched from lisinopril to codeine last month. Continues on atorvastatin. Gabapentin 100 mg daily, tolerating it well. No longer on warfarin.\nAllergies: peanuts, aspirin.\nFollow up in 10 days."
+  },
+  {
+    "id": "note-038",
+    "text": "Clinic note #38 (made-up practice data)\n62-year-old male. Here with heartburn for 3 weeks.\nLisinopril was discontinued at the last visit. Albuterol 50 mg daily, tolerating it well. Metformin 5 mg daily, tolerating it well. Warfarin was discontinued at the last visit.\nAllergic to ibuprofen (rash).\nRecheck after 3 months."
+  },
+  {
+    "id": "note-039",
+    "text": "Clinic note #39 (made-up practice data)\n30-year-old male. Here with knee pain for 4 weeks.\nStopped ibuprofen in November due to no benefit. Currently taking prednisone 500 mg. Continues on levothyroxine.\nDenies any allergies.\nRecheck after 2 weeks."
+  },
+  {
+    "id": "note-040",
+    "text": "Clinic note #40 (made-up practice data)\n40-year-old male. Here with knee pain for 4 weeks.\nLevothyroxine 10 mg daily, tolerating it well. Switched from albuterol to codeine last month. Continues on gabapentin.\nNo known drug allergies.\nReturn in 5 weeks for review."
+  },
+  {
+    "id": "note-041",
+    "text": "Clinic note #41 (made-up practice data)\n50-year-old female. Here with back pain for 2 weeks.\nCurrently taking amoxicillin 20 mg. Discussed starting omeprazole if there is no improvement.\nAllergies: codeine, peanuts.\nReturn in 6 months for review."
+  },
+  {
+    "id": "note-042",
+    "text": "Clinic note #42 (made-up practice data)\n59-year-old male. Here with headaches for 2 weeks.\nOmeprazole 500 mg daily, tolerating it well. Losartan was discontinued at the last visit. Amoxicillin 20 mg daily, tolerating it well.\nNo known drug allergies.\nRecheck after 3 weeks."
+  },
+  {
+    "id": "note-043",
+    "text": "Clinic note #43 (made-up practice data)\n74-year-old male. Here with back pain for 3 weeks.\nContinues on ibuprofen. Levothyroxine was discontinued at the last visit. Aspirin 10 mg daily, tolerating it well.\nNo known drug allergies.\nReturn only if symptoms come back."
+  },
+  {
+    "id": "note-044",
+    "text": "Clinic note #44 (made-up practice data)\n59-year-old male. Here with tiredness for 4 weeks.\nStopped codeine in November due to no benefit. Currently taking metformin 50 mg. No longer on amlodipine. Father takes lisinopril for a long-term condition.\nAllergies: penicillin, ibuprofen.\nReturn in 5 months for review."
+  },
+  {
+    "id": "note-045",
+    "text": "Clinic note #45 (made-up practice data)\n79-year-old female. Here with tiredness for 3 weeks.\nStopped amlodipine in November due to dizziness. Currently taking penicillin 500 mg. Continues on levothyroxine.\nAllergic to aspirin (rash).\nFollow up in 3 weeks."
+  },
+  {
+    "id": "note-046",
+    "text": "Clinic note #46 (made-up practice data)\n27-year-old female. Here with back pain for 2 weeks.\nSwitched from omeprazole to ibuprofen last month. Levothyroxine 20 mg daily, tolerating it well. Continues on sertraline. Codeine 10 mg daily, tolerating it well. No longer on penicillin.\nNo known drug allergies.\nRecheck after 5 days."
+  },
+  {
+    "id": "note-047",
+    "text": "Clinic note #47 (made-up practice data)\n28-year-old male. Here with heartburn for 4 weeks.\nContinues on sertraline. Atorvastatin 20 mg daily, tolerating it well.\nAllergic to latex (rash).\nReturn in 10 days for review."
+  },
+  {
+    "id": "note-048",
+    "text": "Clinic note #48 (made-up practice data)\n69-year-old male. Here with a cough for 1 week.\nCurrently taking levothyroxine 10 mg. No longer on penicillin.\nNo known drug allergies.\nFollow up in 5 weeks."
+  },
+  {
+    "id": "note-049",
+    "text": "Clinic note #49 (made-up practice data)\n69-year-old female. Here with knee pain for 1 week.\nMetformin 20 mg daily, tolerating it well.\nReports a sulfa allergy.\nRecheck after 2 weeks."
+  },
+  {
+    "id": "note-050",
+    "text": "Clinic note #50 (made-up practice data)\n75-year-old female. Here with back pain for 2 weeks.\nCurrently taking gabapentin 10 mg. Ibuprofen 10 mg daily, tolerating it well.\nAllergic to peanuts (rash).\nReturn only if symptoms come back."
+  }
+]
