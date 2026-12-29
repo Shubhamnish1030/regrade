@@ -122,3 +122,7 @@ The tests include a full pass through the web page: run, review, run again, comp
 Built as an answer to Y Combinator's Winter 2027 request for startups
 "Own Your Intelligence": companies should own the tests and data that make their
 AI good, and carry them from one model to the next.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
