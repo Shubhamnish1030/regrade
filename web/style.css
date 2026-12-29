@@ -148,3 +148,19 @@ details.case .body { padding: 4px 16px 16px; border-top: 1px solid var(--line); 
   .note-list { max-height: 180px; }
   table { font-size: 13px; }
 }
+
+/* --- projects, documents, new project --- */
+.counts { display: flex; align-items: center; gap: 10px; }
+.counts select { width: auto; max-width: 220px; padding: 7px 10px; font-size: 14px; }
+.button { text-decoration: none; display: inline-block; }
+.button.small { padding: 7px 12px; font-size: 13px; white-space: nowrap; }
+.field-row { display: grid; grid-template-columns: 1.2fr 0.9fr 1.6fr auto; gap: 8px; margin-top: 8px; }
+.field-row .remove { padding: 0 12px; color: var(--ink-2); }
+input[type="file"] { width: 100%; font: 14px var(--sans); color: var(--ink); padding: 10px; border: 1px dashed var(--line-strong); border-radius: 8px; background: var(--surface); }
+.clip { max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
+.note-text.scroll { max-height: 420px; overflow: auto; }
+h2 .muted { font: 500 15px var(--mono); margin-left: 6px; }
+@media (max-width: 860px) {
+  .counts { display: flex; flex-basis: 100%; }
+  .field-row { grid-template-columns: 1fr; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+}

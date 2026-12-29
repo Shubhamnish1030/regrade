@@ -2,8 +2,10 @@
 
 Every patient, medicine list and visit here is invented by this script.
 Because the script builds each note itself, it also knows the right answer
-for each one. Those answers go in data/demo_truth.json and are only used by
-the tests and by the "load demo reviews" button.
+for each one. Those answers go in demo_truth.json and are only used by the
+tests and by the "load demo reviews" button.
+
+The notes live in their own project, data/projects/clinic-notes/.
 
 Run it with:  python -m oyi.make_documents
 """
@@ -20,6 +22,22 @@ DRUGS = [
 ]
 OTHER_ALLERGENS = ["latex", "peanuts", "sulfa"]
 ALLERGENS = ["penicillin", "codeine", "aspirin", "ibuprofen"] + OTHER_ALLERGENS
+
+PROJECT_ID = "clinic-notes"
+TASK = (
+    "You read a clinic note and pull out key facts about the patient.\n"
+    "Give medicine and allergy names only, in lowercase, without doses."
+)
+FIELDS = [
+    {"key": "current_medications", "label": "Current medicines", "type": "list",
+     "description": "Medicines the patient is taking now."},
+    {"key": "stopped_medications", "label": "Stopped medicines", "type": "list",
+     "description": "Medicines the patient used to take and has stopped."},
+    {"key": "allergies", "label": "Allergies", "type": "list",
+     "description": "Things the patient is allergic to."},
+    {"key": "follow_up_days", "label": "Follow-up (days)", "type": "number",
+     "description": "Days until the follow-up visit."},
+]
 
 DOSES = ["5 mg", "10 mg", "20 mg", "50 mg", "100 mg", "500 mg"]
 MONTHS = ["January", "March", "May", "July", "September", "November"]
@@ -127,8 +145,15 @@ def make_all(count=50, seed=7):
     return documents, truth
 
 
-if __name__ == "__main__":
+def install():
+    """Creates the clinic-notes project if it is missing, and (re)writes its notes."""
+    if not store.project(PROJECT_ID):
+        store.create_project("Clinic notes (demo)", TASK, FIELDS, practice=True, project_id=PROJECT_ID)
     documents, truth = make_all()
-    store.save(store.DOCUMENTS, documents)
-    store.save(store.DEMO_TRUTH, truth)
-    print(f"Wrote {len(documents)} made-up notes to {store.DOCUMENTS}")
+    store.save(store.folder(PROJECT_ID) / "documents.json", documents)
+    store.save(store.folder(PROJECT_ID) / "demo_truth.json", truth)
+    return len(documents)
+
+
+if __name__ == "__main__":
+    print(f"Wrote {install()} made-up notes to {store.folder(PROJECT_ID)}")

@@ -1,0 +1,33 @@
+{
+  "id": "clinic-notes",
+  "name": "Clinic notes (demo)",
+  "created": "2026-12-30 02:59",
+  "task": "You read a clinic note and pull out key facts about the patient.\nGive medicine and allergy names only, in lowercase, without doses.",
+  "fields": [
+    {
+      "key": "current_medications",
+      "label": "Current medicines",
+      "type": "list",
+      "description": "Medicines the patient is taking now."
+    },
+    {
+      "key": "stopped_medications",
+      "label": "Stopped medicines",
+      "type": "list",
+      "description": "Medicines the patient used to take and has stopped."
+    },
+    {
+      "key": "allergies",
+      "label": "Allergies",
+      "type": "list",
+      "description": "Things the patient is allergic to."
+    },
+    {
+      "key": "follow_up_days",
+      "label": "Follow-up (days)",
+      "type": "number",
+      "description": "Days until the follow-up visit."
+    }
+  ],
+  "practice": true
+}

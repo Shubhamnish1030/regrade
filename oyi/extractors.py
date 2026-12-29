@@ -1,9 +1,8 @@
-"""The "AI under test": something that reads a note and returns the four facts.
+"""The "AI under test": something that reads a document and returns the project's fields.
 
 Three kinds:
-- Practice AI: small hand-written rules. Needs no account, costs nothing, and
-  makes real mistakes, so you can try the whole loop offline. It ignores the
-  instructions.
+- Practice AI: small hand-written rules for the clinic-notes demo only. Needs
+  no account, costs nothing, and makes real mistakes. It ignores the instructions.
 - Groq: real open models (anyone can download and own these), run on Groq's
   servers. Needs GROQ_API_KEY.
 - Claude: a real AI model, called through the Anthropic API. Costs money per run.
@@ -18,9 +17,8 @@ from pathlib import Path
 from oyi.make_documents import ALLERGENS, DRUGS
 
 PRACTICE_MODELS = ["practice-ai-basic", "practice-ai-improved"]
-CLAUDE_MODELS = ["claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"]
 GROQ_MODELS = ["groq/openai/gpt-oss-120b", "groq/openai/gpt-oss-20b", "groq/qwen/qwen3.8-27b"]
-MODELS = PRACTICE_MODELS + GROQ_MODELS + CLAUDE_MODELS
+CLAUDE_MODELS = ["claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"]
 
 # Where to look for GROQ_API_KEY if it is not already set in the terminal.
 KEY_FILES = [
@@ -35,7 +33,12 @@ class RunStopped(Exception):
     """The whole run cannot continue (for example: not signed in)."""
 
 
-# --- Practice AI -----------------------------------------------------------
+def models_for(project):
+    """The practice AI only knows the clinic-notes task."""
+    return (PRACTICE_MODELS if project.get("practice") else []) + GROQ_MODELS + CLAUDE_MODELS
+
+
+# --- Practice AI (clinic notes only) ---------------------------------------
 
 def _found(words, text):
     return [w for w in words if re.search(rf"\b{w}\b", text.lower())]
@@ -84,67 +87,40 @@ def practice_improved(text):
     }
 
 
-# --- Claude ----------------------------------------------------------------
+# --- the shape of an answer ------------------------------------------------
 
-# The exact shape Claude must answer in.
-ANSWER_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "current_medications": {
-            "type": "array", "items": {"type": "string"},
-            "description": "Medicines the patient is taking now.",
-        },
-        "stopped_medications": {
-            "type": "array", "items": {"type": "string"},
-            "description": "Medicines the patient used to take and has stopped.",
-        },
-        "allergies": {
-            "type": "array", "items": {"type": "string"},
-            "description": "Things the patient is allergic to.",
-        },
-        "follow_up_days": {
-            "anyOf": [{"type": "integer"}, {"type": "null"}],
-            "description": "Days until the follow-up visit, or null if there is none.",
-        },
-    },
-    "required": ["current_medications", "stopped_medications", "allergies", "follow_up_days"],
-    "additionalProperties": False,
-}
+def schema_for(fields):
+    """The exact shape a model must answer in, built from the project's fields."""
+    properties = {}
+    for field in fields:
+        about = field.get("description") or field["label"]
+        if field["type"] == "list":
+            properties[field["key"]] = {"type": "array", "items": {"type": "string"}, "description": about}
+        elif field["type"] == "number":
+            properties[field["key"]] = {"anyOf": [{"type": "integer"}, {"type": "null"}],
+                                        "description": f"{about} A whole number, or null if there is none."}
+        else:
+            properties[field["key"]] = {"anyOf": [{"type": "string"}, {"type": "null"}],
+                                        "description": f"{about} Null if there is none."}
+    return {"type": "object", "properties": properties,
+            "required": [field["key"] for field in fields], "additionalProperties": False}
 
 
-def claude_extract(client, model, instructions, text):
-    request = dict(
-        model=model,
-        max_tokens=16000,
-        system=instructions,
-        messages=[{"role": "user", "content": f"<clinic_note>\n{text}\n</clinic_note>"}],
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": ANSWER_SCHEMA}},
-    )
-    if model == "claude-haiku-5-5":
-        response = client.messages.create(**request)
-    else:
-        # If the model declines a note, the API retries it on a fallback model.
-        response = client.beta.messages.create(
-            **request, betas=["server-side-fallback-2026-07-01"], fallbacks="default"
-        )
-    if response.stop_reason != "end_turn":
-        raise RuntimeError(f"no usable answer ({response.stop_reason})")
-    answer_text = next(b.text for b in reversed(response.content) if b.type == "text")
-    return json.loads(answer_text)
-
-
-def _check_shape(answer):
-    """Makes sure a model's JSON has the four facts in the right types."""
+def check_shape(answer, fields):
+    """Makes sure a model's JSON has every field in the right type."""
     if not isinstance(answer, dict):
         raise ValueError("the answer is not a JSON object")
-    for field in ["current_medications", "stopped_medications", "allergies"]:
-        value = answer.get(field)
-        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
-            raise ValueError(f"{field} is not a list of names")
-    days = answer.get("follow_up_days")
-    if days is not None and (isinstance(days, bool) or not isinstance(days, int)):
-        raise ValueError("follow_up_days is not a whole number or null")
-    return {field: answer[field] for field in ANSWER_SCHEMA["required"]}
+    for field in fields:
+        value = answer.get(field["key"])
+        if field["type"] == "list":
+            if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+                raise ValueError(f"{field['key']} is not a list of names")
+        elif field["type"] == "number":
+            if value is not None and (isinstance(value, bool) or not isinstance(value, int)):
+                raise ValueError(f"{field['key']} is not a whole number or null")
+        elif value is not None and not isinstance(value, str):
+            raise ValueError(f"{field['key']} is not text or null")
+    return {field["key"]: answer.get(field["key"]) for field in fields}
 
 
 def _in_parallel(one, documents, on_progress, workers):
@@ -162,7 +138,30 @@ def _in_parallel(one, documents, on_progress, workers):
     return answers
 
 
-def _claude_run(model, instructions, documents, on_progress):
+# --- Claude ----------------------------------------------------------------
+
+def claude_extract(client, model, instructions, text, fields):
+    request = dict(
+        model=model,
+        max_tokens=16000,
+        system=instructions,
+        messages=[{"role": "user", "content": f"<document>\n{text}\n</document>"}],
+        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema_for(fields)}},
+    )
+    if model == "claude-haiku-5-5":
+        response = client.messages.create(**request)
+    else:
+        # If the model declines a document, the API retries it on a fallback model.
+        response = client.beta.messages.create(
+            **request, betas=["server-side-fallback-2026-07-01"], fallbacks="default"
+        )
+    if response.stop_reason != "end_turn":
+        raise RuntimeError(f"no usable answer ({response.stop_reason})")
+    answer_text = next(b.text for b in reversed(response.content) if b.type == "text")
+    return check_shape(json.loads(answer_text), fields)
+
+
+def _claude_run(model, instructions, documents, fields, on_progress):
     import anthropic
 
     try:
@@ -172,7 +171,7 @@ def _claude_run(model, instructions, documents, on_progress):
 
     def one(doc):
         try:
-            return claude_extract(client, model, instructions, doc["text"])
+            return claude_extract(client, model, instructions, doc["text"], fields)
         except TypeError as error:  # the SDK raises this when it finds no sign-in at all
             raise RunStopped("You are not signed in to the Claude API.") from error
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as error:
@@ -204,21 +203,21 @@ def groq_key():
     return None
 
 
-def groq_extract(client, model, instructions, text):
-    shape = json.dumps(ANSWER_SCHEMA["properties"], indent=2)
+def groq_extract(client, model, instructions, text, fields):
+    shape = json.dumps(schema_for(fields)["properties"], indent=2)
     response = client.chat.completions.create(
         model=model.removeprefix("groq/"),
         messages=[
             {"role": "system", "content": f"{instructions}\n\nAnswer with one JSON object with exactly these fields:\n{shape}"},
-            {"role": "user", "content": f"<clinic_note>\n{text}\n</clinic_note>"},
+            {"role": "user", "content": f"<document>\n{text}\n</document>"},
         ],
         response_format={"type": "json_object"},
         temperature=0,
     )
-    return _check_shape(json.loads(response.choices[0].message.content or ""))
+    return check_shape(json.loads(response.choices[0].message.content or ""), fields)
 
 
-def _groq_run(model, instructions, documents, on_progress):
+def _groq_run(model, instructions, documents, fields, on_progress):
     import groq
 
     key = groq_key()
@@ -228,7 +227,7 @@ def _groq_run(model, instructions, documents, on_progress):
 
     def one(doc):
         try:
-            return groq_extract(client, model, instructions, doc["text"])
+            return groq_extract(client, model, instructions, doc["text"], fields)
         except (groq.AuthenticationError, groq.PermissionDeniedError) as error:
             raise RunStopped(f"Groq did not accept the key: {error.message}") from error
         except groq.NotFoundError as error:
@@ -248,7 +247,7 @@ def _groq_run(model, instructions, documents, on_progress):
 
 # --- one entry point -------------------------------------------------------
 
-def run(model, instructions, documents, on_progress=lambda done, total: None):
+def run(model, instructions, documents, fields, on_progress=lambda done, total: None):
     """Runs one model over the documents. Returns {document id: answer}."""
     if model in PRACTICE_MODELS:
         extract = practice_basic if model == "practice-ai-basic" else practice_improved
@@ -258,5 +257,5 @@ def run(model, instructions, documents, on_progress=lambda done, total: None):
             on_progress(done, len(documents))
         return answers
     if model in GROQ_MODELS:
-        return _groq_run(model, instructions, documents, on_progress)
-    return _claude_run(model, instructions, documents, on_progress)
+        return _groq_run(model, instructions, documents, fields, on_progress)
+    return _claude_run(model, instructions, documents, fields, on_progress)

@@ -1,45 +1,52 @@
-"""Checks an AI answer against the answer a person approved."""
+"""Checks an AI answer against the answer a person approved.
 
-LIST_FIELDS = ["current_medications", "stopped_medications", "allergies"]
-FIELDS = LIST_FIELDS + ["follow_up_days"]
-
-LABELS = {
-    "current_medications": "Current medicines",
-    "stopped_medications": "Stopped medicines",
-    "allergies": "Allergies",
-    "follow_up_days": "Follow-up (days)",
-}
+A project's fields say what an answer looks like. Each field has a type:
+- "list":   several names, such as medicines. Order and case do not matter.
+- "text":   one piece of text. Case and extra spaces do not matter.
+- "number": a whole number, or nothing.
+"""
 
 
-def clean(answer):
-    """Puts an answer in one standard form, so "Metformin " equals "metformin"."""
+def clean(answer, fields, for_compare=False):
+    """Puts an answer in one standard form, so "Metformin " equals "metformin".
+
+    With for_compare, text is also lowercased. Without it, text keeps its case,
+    which is the form saved as a test.
+    """
     cleaned = {}
-    for field in LIST_FIELDS:
-        cleaned[field] = sorted({str(item).strip().lower() for item in answer.get(field) or [] if str(item).strip()})
-    cleaned["follow_up_days"] = answer.get("follow_up_days")
+    for field in fields:
+        value = answer.get(field["key"])
+        if field["type"] == "list":
+            items = value if isinstance(value, list) else []
+            cleaned[field["key"]] = sorted({str(item).strip().lower() for item in items if str(item).strip()})
+        elif field["type"] == "number":
+            cleaned[field["key"]] = value if isinstance(value, int) and not isinstance(value, bool) else None
+        else:
+            text = " ".join(str(value).split()) if value not in (None, "") else None
+            cleaned[field["key"]] = text.lower() if (text and for_compare) else text
     return cleaned
 
 
-def wrong_fields(answer, expected):
-    """Names of the fields the AI got wrong. An answer that failed counts as all wrong."""
+def wrong_fields(answer, expected, fields):
+    """Keys of the fields the AI got wrong. An answer that failed counts as all wrong."""
     if not answer or "error" in answer:
-        return FIELDS[:]
-    got, want = clean(answer), clean(expected)
-    return [field for field in FIELDS if got[field] != want[field]]
+        return [field["key"] for field in fields]
+    got, want = clean(answer, fields, True), clean(expected, fields, True)
+    return [field["key"] for field in fields if got[field["key"]] != want[field["key"]]]
 
 
 def unanswered(run):
-    """Ids of notes where the AI gave no answer at all (for example, a rate limit)."""
+    """Ids of documents where the AI gave no answer at all (for example, a rate limit)."""
     return sorted(d for d, a in run["answers"].items() if not a or "error" in a)
 
 
-def score(run, tests):
-    """Grades one run on every test. A note passes only if all four fields match."""
+def score(run, tests, fields):
+    """Grades one run on every test. A document passes only if every field matches."""
     passed, failed = [], {}
     for doc_id, test in tests.items():
         if doc_id not in run["answers"]:
             continue
-        wrong = wrong_fields(run["answers"][doc_id], test["expected"])
+        wrong = wrong_fields(run["answers"][doc_id], test["expected"], fields)
         if wrong:
             failed[doc_id] = wrong
         else:
@@ -53,9 +60,9 @@ def score(run, tests):
     }
 
 
-def compare(before, after, tests):
+def compare(before, after, tests, fields):
     """What changed between two runs, on the tests both of them answered."""
-    a, b = score(before, tests), score(after, tests)
+    a, b = score(before, tests, fields), score(after, tests, fields)
     both = (set(a["passed"]) | set(a["failed"])) & (set(b["passed"]) | set(b["failed"]))
     return {
         "fixed": sorted(d for d in both if d in a["failed"] and d in b["passed"]),

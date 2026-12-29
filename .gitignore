@@ -2,3 +2,7 @@
 __pycache__/
 .pytest_cache/
 .env
+
+# Your own projects stay on your computer. Only the demo project is in the repository.
+data/projects/*
+!data/projects/clinic-notes/

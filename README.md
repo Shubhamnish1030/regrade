@@ -41,7 +41,7 @@ What the tests showed:
 - **The small model with good instructions matched the mid-size one**, and came
   within one note of the largest.
 
-These runs are in `data/runs/`, so you can open the app and inspect each case.
+These runs are in `data/projects/clinic-notes/runs/`, so you can open the app and inspect each case.
 
 Limits of this result: the 50 notes are made up by a script and follow a small
 set of sentence patterns, so real clinical notes would be much harder. The tests
@@ -57,18 +57,40 @@ documents → the AI → answers saved as a run
           every run is graded on the tests → compare any two runs
 ```
 
-1. **Run the AI** on all the notes. Each run is saved.
-2. **Review answers.** Fix what the AI got wrong and save. That note is now a test.
+1. **Run the AI** on all the documents. Each run is saved.
+2. **Review answers.** Fix what the AI got wrong and save. That document is now a test.
 3. **Results.** Compare two runs: fixed, newly broken, still wrong.
 4. **Instructions.** Add a rule for a repeated mistake, save a new version, run again.
 
 ![Review page: the note, the AI's answer and the form](docs/review.png)
 
-The AI is a plug. Anything that takes a note and returns the four facts fits:
+## Your own documents
+
+The clinic notes are only the demo project. To use Regrade on your own work:
+
+1. Click **New project**. Say what the AI should do, and name the facts it should
+   pull out of each document. Each fact is a list of names, one piece of text, or
+   a whole number.
+2. Open **Documents** and upload plain text files (`.txt`, `.md`) or paste text.
+3. Run, review, compare and improve, the same four steps.
+4. On the Results page, **Download your tests** gives you one file with every
+   document and its approved answer.
+
+Each project keeps its documents, tests, instructions and runs in its own folder
+under `data/projects/`. They stay on your computer. When you run a Groq or Claude
+model, the document text is sent to that company to get an answer, so only add
+documents you are allowed to share with them.
+
+Checked so far: one project of three made-up invoices, run once on `gpt-oss-120b`,
+plus the automatic tests. It has not been tried on real or large document sets.
+
+## Any model
+
+The AI is a plug. Anything that takes a document and returns the project's facts fits:
 
 | Models | What they are | Needs |
 |---|---|---|
-| `practice-ai-basic`, `practice-ai-improved` | Hand-written rules, not a real model. They ignore the instructions. | Nothing |
+| `practice-ai-basic`, `practice-ai-improved` | Hand-written rules for the demo notes only, not a real model. They ignore the instructions. | Nothing |
 | `groq/openai/gpt-oss-120b`, `groq/openai/gpt-oss-20b`, `groq/qwen/qwen3.8-27b` | Open models, run on Groq's servers | `GROQ_API_KEY` |
 | `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5` | Claude models through the Anthropic API. Written but not yet run. | Anthropic sign-in |
 
@@ -82,7 +104,7 @@ python -m venv .venv
 .venv/bin/python server.py
 ```
 
-Then open http://localhost:8000. The practice models work straight away.
+Then open http://localhost:8000. The demo project's practice models work straight away.
 
 For the Groq models, put your key in a file named `.env` in this folder. That
 file is never uploaded to GitHub.
@@ -106,11 +128,11 @@ Claude Opus 5.6 needs 30-day data retention on the account.
 server.py               the web server (FastAPI)
 web/                    the pages: plain HTML, CSS and JavaScript
 docs/                   the public website
-oyi/make_documents.py   makes the 50 practice notes and their answer key
+oyi/make_documents.py   makes the demo project: 50 practice notes and their answer key
 oyi/extractors.py       the AIs: practice rules, Groq and Claude
 oyi/grading.py          compares an answer with the approved answer
 oyi/store.py            reads and writes the JSON files in data/
-data/                   notes, tests, instruction versions, runs
+data/projects/          one folder per project: documents, tests, instructions, runs
 tests/                  automatic checks: .venv/bin/python -m pytest
 ```
 
@@ -118,9 +140,10 @@ The tests drive the server through the whole loop: run, review, run again, compa
 
 ## Not built yet
 
-- Uploading your own documents and choosing your own fields.
+- PDFs, Word files and scans. Only plain text documents for now.
+- Editing or deleting a project, its fields or its documents from the app.
 - Training a model on the corrections, not only improving its instructions.
-- Real documents. Everything here is made-up practice data.
+- Testing on real documents. Everything checked so far is made-up practice data.
 - Logins and more than one reviewer.
 
 ## Background

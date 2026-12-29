@@ -1,13 +1,16 @@
 import pytest
 
-from oyi import store
+from oyi import make_documents, store
 
 
 @pytest.fixture(autouse=True)
 def throwaway_data(tmp_path, monkeypatch):
-    """Every test gets its own empty data folder, never the real one."""
-    monkeypatch.setattr(store, "DOCUMENTS", tmp_path / "documents.json")
-    monkeypatch.setattr(store, "DEMO_TRUTH", tmp_path / "demo_truth.json")
-    monkeypatch.setattr(store, "TESTS", tmp_path / "tests.json")
-    monkeypatch.setattr(store, "INSTRUCTIONS", tmp_path / "instructions.json")
-    monkeypatch.setattr(store, "RUNS", tmp_path / "runs")
+    """Every test gets its own empty projects folder, never the real one."""
+    monkeypatch.setattr(store, "PROJECTS", tmp_path / "projects")
+
+
+@pytest.fixture
+def clinic():
+    """The demo project with its 50 made-up notes. Returns its id."""
+    make_documents.install()
+    return make_documents.PROJECT_ID
