@@ -3,195 +3,353 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Regrade: turn your AI's mistakes into tests</title>
+  <title>Regrade</title>
   <meta name="description" content="Regrade keeps every answer a person has approved as a permanent test, so you can prove each change to your AI made it better.">
   <meta property="og:title" content="Regrade: turn your AI's mistakes into tests">
   <meta property="og:description" content="Prove each change to your AI made it better. Open source.">
   <meta property="og:image" content="https://shubhamnish1030.github.io/regrade/results.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b3a8f'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3bd1'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* Layout idea: a marked exam paper. Ruled sheet, a red margin line with the
+       section names written in the margin, and the teacher's pen for right and wrong. */
     :root {
-      --page: #f6f4ee; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
-      --line: rgba(11, 11, 11, 0.10); --line-strong: rgba(11, 11, 11, 0.22);
-      --accent: #2b3a8f; --accent-ink: #ffffff; --accent-wash: rgba(43, 58, 143, 0.08);
-      --good: #0aac23; --good-text: #006c10; --bad: #dc3c3d;
-      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --desk: #eef1f6;            /* cool paper-grey behind everything */
+      --sheet: #ffffff;           /* the paper itself */
+      --ink: #0f1320;
+      --ink-2: #555c70;
+      --rule: rgba(29, 59, 209, 0.10);   /* ruled lines and hairlines, biased to the pen blue */
+      --rule-strong: rgba(15, 19, 32, 0.20);
+      --pen: #1d3bd1;             /* ballpoint blue: the one accent */
+      --pen-ink: #ffffff;
+      --red: #d42a27;             /* the marking pen: wrong, and nothing else */
+      --green: #0f7f37;           /* a tick: right, and nothing else */
+      --display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --body: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+      color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --page: #111111; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
-        --line: rgba(255, 255, 255, 0.10); --line-strong: rgba(255, 255, 255, 0.24);
-        --accent: #9aa8ff; --accent-ink: #111111; --accent-wash: rgba(154, 168, 255, 0.12);
-        --good-text: #53c556;
+      :root:not([data-theme="light"]) {
+        --desk: #0b0d13; --sheet: #141821; --ink: #eaedf4; --ink-2: #9aa2b6;
+        --rule: rgba(138, 162, 255, 0.13); --rule-strong: rgba(234, 237, 244, 0.24);
+        --pen: #8ea4ff; --pen-ink: #0b0d13; --red: #ff6e66; --green: #4cd07d;
+        color-scheme: dark;
       }
     }
+    :root[data-theme="dark"] {
+      --desk: #0b0d13; --sheet: #141821; --ink: #eaedf4; --ink-2: #9aa2b6;
+      --rule: rgba(138, 162, 255, 0.13); --rule-strong: rgba(234, 237, 244, 0.24);
+      --pen: #8ea4ff; --pen-ink: #0b0d13; --red: #ff6e66; --green: #4cd07d;
+      color-scheme: dark;
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 var(--sans); }
-    a { color: var(--accent); }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em; margin: 0; }
-    h1 { font-size: clamp(38px, 6.2vw, 66px); line-height: 1.05; max-width: 15ch; }
-    h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; max-width: 30ch; text-wrap: balance; }
-    h3 { font-size: 20px; }
-    p { margin: 12px 0 0; }
-    .muted { color: var(--ink-2); }
+    body { margin: 0; background: var(--desk); color: var(--ink); font: 17px/1.6 var(--body); }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--pen); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+    h1 { font-weight: 800; font-size: clamp(44px, 7.4vw, 92px); line-height: 0.95; letter-spacing: -0.035em; }
+    h2 { font-weight: 700; font-size: clamp(28px, 3.9vw, 46px); line-height: 1.05; letter-spacing: -0.025em; max-width: 20ch; }
+    h3 { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+    p { margin: 0; }
     .mono { font-family: var(--mono); font-size: 0.86em; }
+    .muted { color: var(--ink-2); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
 
-    header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-    .brand { font: 700 24px var(--serif); color: var(--ink); text-decoration: none; }
-    .beta { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 5px; margin-left: 8px; vertical-align: middle; }
-    header nav { display: flex; gap: 22px; align-items: center; font-size: 15px; }
-    header nav a { color: var(--ink-2); text-decoration: none; }
-    header nav a:hover { color: var(--ink); }
+    /* --- top --- */
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+    .brand { font: 800 26px var(--display); letter-spacing: -0.03em; color: var(--ink); text-decoration: none; display: flex; align-items: baseline; gap: 8px; }
+    .brand small { font: 600 11px var(--mono); color: var(--ink-2); letter-spacing: 0.04em; }
+    .top nav { display: flex; gap: clamp(14px, 2.4vw, 28px); align-items: center; font-size: 15px; }
+    .top nav a { color: var(--ink-2); text-decoration: none; }
+    .top nav a:hover { color: var(--ink); }
+    .button { display: inline-flex; align-items: center; gap: 8px; font: 600 16px var(--body); text-decoration: none; border-radius: 999px; padding: 12px 22px; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; transition: transform 0.15s, background 0.15s, color 0.15s; }
+    .button:hover { transform: translateY(-1px); }
+    .button.primary { background: var(--ink); color: var(--desk); }
+    .top nav a.button { color: var(--ink); padding: 8px 16px; font-size: 14px; }
 
-    .button { display: inline-block; font: 600 16px var(--sans); text-decoration: none; border-radius: 10px; padding: 12px 20px; border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface); }
-    .button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .button:hover { filter: brightness(1.08); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-    .hero { padding: 56px 0 40px; }
-    .hero .sub { font-size: 21px; color: var(--ink-2); max-width: 54ch; margin-top: 20px; }
+    /* --- hero --- */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(28px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); }
+    .hero h1 .pair { white-space: nowrap; }
+    .hero h1 .struck { position: relative; }
+    .hero h1 .struck::after { content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: 0.09em; background: var(--red); border-radius: 99px; transform: rotate(-2deg); }
+    .hero h1 .written { font: 700 0.62em/1 var(--hand); color: var(--green); letter-spacing: 0; display: inline-block; transform: rotate(-3deg) translateY(-0.12em); margin-left: 0.12em; }
+    .hero .sub { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); max-width: 46ch; margin-top: 26px; }
     .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-    .shot { margin-top: 48px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.35); }
-    .shot img { display: block; width: 100%; height: auto; }
 
-    section { padding: 72px 0 0; }
-    .eyebrow { font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
-    .grid { display: grid; gap: 18px; margin-top: 30px; }
-    .three { grid-template-columns: repeat(3, 1fr); }
-    .four { grid-template-columns: repeat(4, 1fr); }
-    .two { grid-template-columns: 1fr 1fr; align-items: start; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-    .card p { color: var(--ink-2); font-size: 15.5px; }
-    .step { font: 600 12px var(--mono); width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
+    /* --- the answer sheet (the live demo) --- */
+    .sheet { position: relative; margin: 0; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 22px 24px 20px 58px; transform: rotate(1.2deg); box-shadow: 0 1px 0 var(--rule-strong), 0 30px 60px -34px rgba(15, 19, 32, 0.55);
+      background-image: linear-gradient(var(--rule) 1px, transparent 1px); background-size: 100% 32px; background-position: 0 74px; }
+    .sheet::before { content: ""; position: absolute; left: 40px; top: 0; bottom: 0; width: 1.5px; background: var(--red); opacity: 0.55; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; font: 500 12px var(--mono); color: var(--ink-2); }
+    .sheet-head b { color: var(--ink); font-weight: 600; }
+    .score { position: relative; font: 700 38px/1 var(--hand); padding: 8px 14px; white-space: nowrap; transform: rotate(-6deg); }
+    .score svg { position: absolute; inset: -6px -8px; width: calc(100% + 16px); height: calc(100% + 12px); overflow: visible; }
+    .score svg path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+    .source { font: 400 13.5px/32px var(--mono); margin-top: 14px; white-space: pre-line; }
+    .source mark { background: none; color: inherit; box-shadow: inset 0 -0.55em 0 color-mix(in srgb, var(--pen) 22%, transparent); }
+    .answers { margin: 32px 0 0; display: grid; grid-template-columns: auto 1fr auto; column-gap: 14px; font: 400 14px/32px var(--mono); }
+    .answers dt { color: var(--ink-2); }
+    .answers dd { margin: 0; font-weight: 600; position: relative; }
+    .tick, .cross { font: 700 26px/32px var(--hand); }
+    .tick { color: var(--green); }
+    .cross { color: var(--red); }
+    .ring { position: absolute; left: -12px; top: 1px; width: 46px; height: 30px; overflow: visible; color: var(--red); }
+    .ring path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+    .scribble { font: 700 23px/1 var(--hand); color: var(--red); position: absolute; left: 46px; top: 3px; white-space: nowrap; transform: rotate(-3deg); }
+    .v1, .v2 { display: none; }
+    .sheet[data-version="1"] .v1, .sheet[data-version="2"] .v2 { display: revert; }
+    .sheet[data-version="1"] .score { color: var(--red); }
+    .sheet[data-version="2"] .score { color: var(--green); }
+    .rule-note { font: 600 21px/1.25 var(--hand); color: var(--pen); margin-top: 16px; min-height: 2.5em; }
+    .switch { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--rule-strong); font: 500 12.5px var(--mono); color: var(--ink-2); }
+    .switch button { font: 600 12.5px var(--mono); border: 1.5px solid var(--rule-strong); background: transparent; color: var(--ink-2); padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+    .switch button[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--pen-ink); }
+    @media (prefers-reduced-motion: no-preference) {
+      .sheet[data-version] .draw path { stroke-dasharray: 320; stroke-dashoffset: 320; animation: draw 0.7s 0.15s ease-out forwards; }
+      .sheet .pop { animation: pop 0.35s 0.1s both; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @keyframes pop { from { opacity: 0; transform: translateY(4px) rotate(-3deg); } }
+    }
 
-    .tile .label { font-size: 14px; color: var(--ink-2); }
-    .tile .value { font: 600 44px/1.15 var(--sans); font-variant-numeric: tabular-nums; margin-top: 4px; }
-    .tile .delta { font-size: 14px; color: var(--ink-2); }
-    .tile .delta.up { color: var(--good-text); }
+    /* --- notebook sections: name in the margin, red margin line, content --- */
+    .page { background: var(--sheet); border-top: 1px solid var(--rule-strong); }
+    .entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+    .entry > .margin { font: 500 12.5px var(--mono); color: var(--ink-2); padding: clamp(40px, 6vw, 76px) 18px 0 0; text-align: right; border-right: 1.5px solid color-mix(in srgb, var(--red) 55%, transparent); }
+    .entry > .content { padding: clamp(40px, 6vw, 76px) 0 clamp(44px, 6vw, 80px) clamp(20px, 4vw, 52px); display: grid; gap: 30px; min-width: 0; }
+    .lede { font-size: 18px; color: var(--ink-2); max-width: 58ch; }
 
-    .table-wrap { overflow-x: auto; padding: 14px 6px 4px; }
+    .wrongs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .wrongs li { list-style: none; display: grid; gap: 8px; align-content: start; }
+    .wrongs ul, ul.wrongs { margin: 0; padding: 0; }
+    .wrongs .cross { font-size: 40px; line-height: 0.8; }
+    .wrongs p { color: var(--ink-2); font-size: 15.5px; }
+
+    .loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; counter-reset: step; border: 1px solid var(--rule-strong); border-radius: 10px; overflow: hidden; }
+    .loop li { list-style: none; padding: 22px 20px 24px; display: grid; gap: 8px; align-content: start; border-right: 1px solid var(--rule-strong); counter-increment: step; }
+    .loop li:last-child { border-right: 0; }
+    .loop li::before { content: counter(step, decimal-leading-zero); font: 600 13px var(--mono); color: var(--pen); }
+    .loop p { color: var(--ink-2); font-size: 15px; }
+    .again { font: 600 24px/1 var(--hand); color: var(--pen); }
+    .shot { border: 1px solid var(--rule-strong); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(15, 19, 32, 0.6); }
+
+    .jump { display: flex; align-items: baseline; gap: clamp(12px, 2.5vw, 28px); flex-wrap: wrap; font: 800 clamp(64px, 12vw, 150px)/0.9 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+    .jump .old { color: var(--ink-2); position: relative; }
+    .jump .old::after { content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: 0.07em; background: var(--red); border-radius: 99px; transform: rotate(-4deg); }
+    .jump .new { color: var(--green); }
+    .jump .of { font: 600 clamp(22px, 3vw, 34px)/1 var(--hand); color: var(--ink-2); letter-spacing: 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--rule-strong); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 15px; }
-    th { text-align: left; font-size: 12px; color: var(--ink-2); padding: 0 14px 8px; white-space: nowrap; }
-    td { padding: 11px 14px; border-top: 1px solid var(--line); white-space: nowrap; }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-    ul.plain { margin: 18px 0 0; padding-left: 20px; }
-    ul.plain li { margin-top: 8px; }
-    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; overflow-x: auto; font: 14px/1.7 var(--mono); margin: 24px 0 0; }
-    .limits { border-left: 3px solid var(--line-strong); padding-left: 16px; color: var(--ink-2); font-size: 15.5px; margin-top: 26px; max-width: 70ch; }
+    th { text-align: left; font: 500 12px var(--mono); color: var(--ink-2); padding: 12px 16px; white-space: nowrap; }
+    td { padding: 12px 16px; border-top: 1px solid var(--rule); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td.num, th.num { text-align: right; }
+    tr.hl td { background: color-mix(in srgb, var(--green) 9%, transparent); font-weight: 600; }
+    .findings { display: grid; gap: 14px; margin: 0; padding: 0; max-width: 68ch; }
+    .findings li { list-style: none; display: grid; grid-template-columns: 28px 1fr; }
+    .findings .tick { line-height: 1; }
+    .limits { border: 1px dashed var(--rule-strong); border-radius: 10px; padding: 16px 18px; color: var(--ink-2); font-size: 15px; max-width: 72ch; }
+    .limits b { color: var(--ink); }
 
-    footer { margin-top: 88px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .plugs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .plugs div { display: grid; gap: 8px; align-content: start; border-top: 2px solid var(--ink); padding-top: 14px; }
+    .plugs p { color: var(--ink-2); font-size: 15.5px; }
+    .plugs .state { font: 500 12px var(--mono); color: var(--ink-2); }
 
-    @media (max-width: 820px) {
-      body { font-size: 16px; }
-      .three, .four, .two { grid-template-columns: 1fr; }
-      header nav a.hide { display: none; }
-      .hero { padding-top: 32px; }
-      section { padding-top: 56px; }
+    pre { margin: 0; background: #0f1320; color: #e6e9f2; border-radius: 10px; padding: 20px 22px; overflow-x: auto; font: 14px/1.8 var(--mono); }
+    pre .c { color: #8f98b0; }
+    .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px 0 44px; color: var(--ink-2); font-size: 14px; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .sheet { transform: none; }
+      .entry { grid-template-columns: minmax(0, 1fr); }
+      .entry > .margin { text-align: left; border-right: 0; border-left: 1.5px solid color-mix(in srgb, var(--red) 55%, transparent); padding: 36px 0 0 14px; }
+      .entry > .content { padding: 14px 0 44px 14px; border-left: 1.5px solid color-mix(in srgb, var(--red) 55%, transparent); }
+      .wrongs, .plugs { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .loop { grid-template-columns: minmax(0, 1fr); }
+      .loop li { border-right: 0; border-bottom: 1px solid var(--rule-strong); }
+      .loop li:last-child { border-bottom: 0; }
+      .top nav a.hide { display: none; }
+    }
+    @media (max-width: 460px) {
+      .sheet { padding: 18px 14px 16px 40px; }
+      .sheet::before { left: 28px; }
+      .answers { font-size: 12.5px; column-gap: 8px; }
+      .source { font-size: 12.5px; }
+      .scribble { display: none; }
+      h1 { font-size: 40px; }
     }
   </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <a class="brand" href="#">Regrade<span class="beta">beta</span></a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">Regrade <small>beta</small></a>
     <nav>
-      <a class="hide" href="#how">How it works</a>
+      <a class="hide" href="#method">How it works</a>
       <a class="hide" href="#result">A real result</a>
-      <a href="https://github.com/Shubhamnish1030/regrade">GitHub</a>
+      <a class="button" href="https://github.com/Shubhamnish1030/regrade">GitHub</a>
     </nav>
   </header>
 
   <div class="hero">
-    <h1>Turn your AI's mistakes into tests.</h1>
-    <p class="sub">Then prove that every new model, instruction or provider made it better. Regrade keeps each answer a person has approved as a permanent test, and re-grades your AI after every change.</p>
-    <div class="actions">
-      <a class="button primary" href="https://github.com/Shubhamnish1030/regrade">View on GitHub</a>
-      <a class="button" href="#run">Run it yourself</a>
+    <div>
+      <h1>Turn your AI's <span class="pair"><span class="struck">mistakes</span><span class="written">tests</span></span> into proof.</h1>
+      <p class="sub">Regrade keeps every answer a person has approved as a permanent test. Change the model, the instructions or the provider, and it regrades the whole paper, so you can see what got fixed and what broke.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/Shubhamnish1030/regrade">View on GitHub</a>
+        <a class="button" href="#run">Run it yourself</a>
+      </div>
     </div>
-    <div class="shot"><img src="results.png" width="1400" height="1000" alt="The Regrade results page: a table of four runs with their scores, and a comparison showing 9 notes fixed, 1 newly broken and 0 still wrong."></div>
+
+    <figure class="sheet" id="sheet" data-version="1" aria-label="A real example: one clinic note, marked before and after a change to the instructions">
+      <div class="sheet-head">
+        <div><b>Answer sheet</b> · note-008<br>model gpt-oss-20b · instructions <span class="v1">v1</span><span class="v2">v2</span></div>
+        <div class="score" aria-live="polite">
+          <span class="v1">41/50</span><span class="v2">49/50</span>
+          <svg class="draw" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path d="M10 34C6 14 40 4 70 6c30 2 46 14 42 30-4 15-40 20-66 17C22 51 8 46 12 28"/></svg>
+        </div>
+      </div>
+      <p class="source">70-year-old male. Headaches for 1 week.
+No longer on ibuprofen. Continues on levothyroxine.
+Allergic to codeine (rash). <mark>Recheck after 3 weeks.</mark></p>
+      <dl class="answers">
+        <dt>current medicines</dt><dd>levothyroxine</dd><span class="tick" aria-label="right">✓</span>
+        <dt>stopped medicines</dt><dd>ibuprofen</dd><span class="tick" aria-label="right">✓</span>
+        <dt>allergies</dt><dd>codeine</dd><span class="tick" aria-label="right">✓</span>
+        <dt>follow-up (days)</dt>
+        <dd class="v1">3
+          <svg class="ring draw" viewBox="0 0 46 30" aria-hidden="true"><path d="M6 17C3 7 14 2 25 3c11 1 18 6 16 14-2 8-14 11-24 9C9 24 4 21 7 12"/></svg>
+          <span class="scribble pop">3 weeks = 21 days</span>
+        </dd>
+        <dd class="v2">21</dd>
+        <span class="cross v1" aria-label="wrong">✕</span><span class="tick v2 pop" aria-label="right">✓</span>
+      </dl>
+      <p class="rule-note">
+        <span class="v1">The AI wrote the number of weeks. Marked wrong, saved as a test.</span>
+        <span class="v2 pop">New rule added: "1 week = 7 days." Same model, regraded. 9 notes fixed.</span>
+      </p>
+      <div class="switch" role="group" aria-label="Instructions version">
+        <span>instructions:</span>
+        <button type="button" id="v1" aria-pressed="true">version 1</button>
+        <button type="button" id="v2" aria-pressed="false">version 2 → regrade</button>
+      </div>
+    </figure>
   </div>
+</div>
 
-  <section>
-    <div class="eyebrow">The problem</div>
-    <h2>Teams change their AI every week, and mostly hope it got better.</h2>
-    <div class="grid three">
-      <div class="card"><h3>Corrections are thrown away</h3><p>Someone spots a wrong answer and fixes it by hand. Nothing is saved, so the same mistake comes back.</p></div>
-      <div class="card"><h3>Changes are a guess</h3><p>A new instruction fixes one case. Did it break five others? Without tests, nobody knows until a customer does.</p></div>
-      <div class="card"><h3>Switching models is risky</h3><p>A cheaper or newer model appears. With no test set of your own, moving to it is a leap of faith.</p></div>
-    </div>
-  </section>
+<main class="page">
+  <div class="wrap">
 
-  <section id="how">
-    <div class="eyebrow">How it works</div>
-    <h2>Four steps, repeated every time something changes.</h2>
-    <div class="grid four">
-      <div class="card"><div class="step">1</div><h3>Run</h3><p>The AI answers every document. The run is saved.</p></div>
-      <div class="card"><div class="step">2</div><h3>Review</h3><p>A person fixes wrong answers. Each approved answer becomes a test.</p></div>
-      <div class="card"><div class="step">3</div><h3>Compare</h3><p>See what was fixed, what newly broke, and what is still wrong.</p></div>
-      <div class="card"><div class="step">4</div><h3>Improve</h3><p>Add a rule for a repeated mistake, save a new version, run again.</p></div>
-    </div>
-    <div class="shot"><img src="review.png" width="1400" height="1000" alt="The Regrade review page: a clinic note on the left, the AI's answer on the right, and a form to save the right answer as a test."></div>
-  </section>
+    <section class="entry">
+      <div class="margin">the problem</div>
+      <div class="content">
+        <h2>Teams change their AI every week, and mostly hope it got better.</h2>
+        <ul class="wrongs">
+          <li><span class="cross" aria-hidden="true">✕</span><h3>Corrections are thrown away</h3><p>Someone spots a wrong answer and fixes it by hand. Nothing is saved, so the same mistake comes back.</p></li>
+          <li><span class="cross" aria-hidden="true">✕</span><h3>Changes are a guess</h3><p>A new instruction fixes one case. Did it break five others? Without tests, nobody knows until a customer does.</p></li>
+          <li><span class="cross" aria-hidden="true">✕</span><h3>Switching models is risky</h3><p>A cheaper or newer model appears. With no test set of your own, moving to it is a leap of faith.</p></li>
+        </ul>
+      </div>
+    </section>
 
-  <section id="result">
-    <div class="eyebrow">A real result</div>
-    <h2>Two added rules took a small open model from 41 to 49 of 50.</h2>
-    <p class="muted" style="max-width:66ch">The task: read a clinic note and pull out current medicines, stopped medicines, allergies and days until follow-up. A note counts only when all four are right.</p>
-    <div class="grid three">
-      <div class="card tile"><div class="label">Before: instructions version 1</div><div class="value">41 of 50</div><div class="delta">gpt-oss-20b</div></div>
-      <div class="card tile"><div class="label">After: instructions version 2</div><div class="value">49 of 50</div><div class="delta up">▲ +8 notes, same model</div></div>
-      <div class="card tile"><div class="label">Newly wrong answers</div><div class="value">0</div><div class="delta">the one miss got no answer (rate limit)</div></div>
-    </div>
-    <div class="card table-wrap" style="margin-top:18px">
-      <table>
-        <thead><tr><th>Run</th><th>Model</th><th>Instructions</th><th class="num">Correct</th><th class="num">No answer</th></tr></thead>
-        <tbody>
-          <tr><td class="mono">run-001</td><td class="mono">gpt-oss-120b</td><td>version 1</td><td class="num">50 of 50</td><td class="num">0</td></tr>
-          <tr><td class="mono">run-002</td><td class="mono">gpt-oss-20b</td><td>version 1</td><td class="num">41 of 50</td><td class="num">0</td></tr>
-          <tr><td class="mono">run-003</td><td class="mono">qwen3.8-27b</td><td>version 1</td><td class="num">49 of 50</td><td class="num">0</td></tr>
-          <tr><td class="mono">run-004</td><td class="mono">gpt-oss-20b</td><td>version 2</td><td class="num">49 of 50</td><td class="num">1</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul class="plain">
-      <li><b>One repeated mistake.</b> In 8 of its 9 failures the small model wrote <span class="mono">3</span> for "follow up in 3 weeks" instead of 21 days.</li>
-      <li><b>Two rules fixed all 9.</b> One says how to convert weeks and months to days. The other says how to treat a switched medicine.</li>
-      <li><b>Small plus good instructions matched mid-size.</b> The small model ended level with the 27b model and one note behind the largest.</li>
-    </ul>
-    <p class="limits">Limits of this result: the 50 notes are made up by a script and follow a small set of sentence patterns, so real clinical notes would be much harder. The tests come from the script's own answer key, not from human review. Every run is in the repository, so you can inspect each case.</p>
-  </section>
+    <section class="entry" id="method">
+      <div class="margin">how it works</div>
+      <div class="content">
+        <h2>Four steps, repeated every time something changes.</h2>
+        <ol class="loop">
+          <li><h3>Run</h3><p>The AI answers every document. The run is saved.</p></li>
+          <li><h3>Review</h3><p>A person fixes wrong answers. Each approved answer becomes a test.</p></li>
+          <li><h3>Compare</h3><p>See what was fixed, what newly broke, and what is still wrong.</p></li>
+          <li><h3>Improve</h3><p>Add a rule for a repeated mistake, save a new version.</p><span class="again">and run again ↺</span></li>
+        </ol>
+        <div class="shot"><img src="results.png" width="1400" height="1000" alt="The Regrade results page: a table of four runs with their scores, and a comparison showing 9 notes fixed, 1 newly broken and 0 still wrong."></div>
+        <div class="shot"><img src="review.png" width="1400" height="1000" alt="The Regrade review page: a clinic note, the AI's answer beside it, and a form to save the right answer as a test."></div>
+      </div>
+    </section>
 
-  <section>
-    <div class="eyebrow">Your tests, any model</div>
-    <h2>The AI is a plug. The tests stay with you.</h2>
-    <div class="grid three">
-      <div class="card"><h3>Practice models</h3><p>Two sets of hand-written rules, not real AI. Free and offline, for trying the steps.</p></div>
-      <div class="card"><h3>Open models</h3><p>gpt-oss-120b, gpt-oss-20b and qwen3.8-27b, run on Groq's servers with your own key.</p></div>
-      <div class="card"><h3>Claude</h3><p>Opus, Sonnet and Haiku through the Anthropic API. Written, but not run yet.</p></div>
-    </div>
-  </section>
+    <section class="entry" id="result">
+      <div class="margin">a real result</div>
+      <div class="content">
+        <h2>Two added rules, same small model.</h2>
+        <div class="jump" aria-label="41 of 50 correct before, 49 of 50 after">
+          <span class="old">41</span><span class="new">49</span><span class="of">of 50 notes right</span>
+        </div>
+        <p class="lede">The task: read a clinic note and pull out current medicines, stopped medicines, allergies and days until follow-up. A note counts only when all four are right.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>run</th><th>model</th><th>instructions</th><th class="num">correct</th><th class="num">no answer</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">run-001</td><td class="mono">gpt-oss-120b</td><td>version 1</td><td class="num">50 of 50</td><td class="num">0</td></tr>
+              <tr><td class="mono">run-002</td><td class="mono">gpt-oss-20b</td><td>version 1</td><td class="num">41 of 50</td><td class="num">0</td></tr>
+              <tr><td class="mono">run-003</td><td class="mono">qwen3.8-27b</td><td>version 1</td><td class="num">49 of 50</td><td class="num">0</td></tr>
+              <tr class="hl"><td class="mono">run-004</td><td class="mono">gpt-oss-20b</td><td>version 2</td><td class="num">49 of 50</td><td class="num">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="findings">
+          <li><span class="tick" aria-hidden="true">✓</span><span><b>One repeated mistake.</b> In 8 of its 9 failures the small model wrote <span class="mono">3</span> for "follow up in 3 weeks" instead of 21 days.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><b>Two rules fixed all 9.</b> One says how to convert weeks and months to days. The other says how to treat a switched medicine.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><b>No answer got worse.</b> The one note run-004 misses got no answer at all, because the provider's daily rate limit was reached.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span><b>Small with good instructions matched mid-size.</b> It ended level with the 27b model and one note behind the largest.</span></li>
+        </ul>
+        <p class="limits"><b>Limits of this result.</b> The 50 notes are made up by a script and follow a small set of sentence patterns, so real clinical notes would be much harder. The tests come from the script's own answer key, not from human review. Every run is in the repository, so you can inspect each case.</p>
+      </div>
+    </section>
 
-  <section id="run">
-    <div class="eyebrow">Run it yourself</div>
-    <h2>It runs on your own computer, with your own data folder.</h2>
+    <section class="entry">
+      <div class="margin">any model</div>
+      <div class="content">
+        <h2>The AI is a plug. The tests stay with you.</h2>
+        <div class="plugs">
+          <div><h3>Practice models</h3><p>Two sets of hand-written rules, not real AI. Free and offline, for trying the steps.</p><span class="state">works out of the box</span></div>
+          <div><h3>Open models</h3><p>gpt-oss-120b, gpt-oss-20b and qwen3.8-27b, run on Groq's servers with your own key.</p><span class="state">used for the result above</span></div>
+          <div><h3>Claude</h3><p>Opus, Sonnet and Haiku through the Anthropic API.</p><span class="state">written, not run yet</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry" id="run">
+      <div class="margin">run it</div>
+      <div class="content">
+        <h2>It runs on your own computer, with your own data folder.</h2>
 <pre>git clone https://github.com/Shubhamnish1030/regrade.git
 cd regrade
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python server.py        # then open http://localhost:8000</pre>
-    <p class="muted">The practice models work straight away. Open source under the MIT licence.</p>
-  </section>
+.venv/bin/python server.py        <span class="c"># then open http://localhost:8000</span></pre>
+        <p class="lede">The practice models work straight away. Open source under the MIT licence.</p>
+      </div>
+    </section>
 
-  <footer>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer class="foot">
     <span>Regrade is a beta by <a href="https://github.com/Shubhamnish1030">Shubham Chandrawanshi</a>. All sample notes are made-up practice data.</span>
     <span>Built in answer to Y Combinator's Winter 2027 request "Own Your Intelligence".</span>
   </footer>
-
 </div>
+
+<script>
+  // The answer sheet in the hero: switch between the two real runs of note-008.
+  const sheet = document.getElementById("sheet");
+  const buttons = { 1: document.getElementById("v1"), 2: document.getElementById("v2") };
+  function show(version) {
+    sheet.dataset.version = version;
+    buttons[1].setAttribute("aria-pressed", version === 1);
+    buttons[2].setAttribute("aria-pressed", version === 2);
+  }
+  buttons[1].addEventListener("click", () => show(1));
+  buttons[2].addEventListener("click", () => show(2));
+</script>
 </body>
 </html>

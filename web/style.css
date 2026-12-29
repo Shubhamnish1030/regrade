@@ -1,35 +1,36 @@
 /* Regrade. One stylesheet, no outside fonts or libraries. */
 
 :root {
-  --page: #f6f4ee;
+  --page: #eef1f6;
   --surface: #ffffff;
-  --ink: #191919;
-  --ink-2: #666666;
+  --ink: #0f1320;
+  --ink-2: #555c70;
   --line: rgba(11, 11, 11, 0.10);
   --line-strong: rgba(11, 11, 11, 0.22);
-  --accent: #2b3a8f;          /* fountain-pen blue: buttons and links */
+  --accent: #1d3bd1;          /* ballpoint blue: buttons and links */
   --accent-ink: #ffffff;
-  --accent-wash: rgba(43, 58, 143, 0.08);
+  --accent-wash: rgba(29, 59, 209, 0.08);
   --good: #0aac23;            /* status colours always come with an icon and a word */
   --good-text: #006c10;
   --bad: #dc3c3d;
   --bad-wash: rgba(220, 60, 61, 0.09);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The web fonts load when online; offline, the fallbacks after them are used. */
+  --serif: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;   /* headings */
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #111111;
-    --surface: #191919;
-    --ink: #efefef;
-    --ink-2: #9c9c9c;
+    --page: #0b0d13;
+    --surface: #141821;
+    --ink: #eaedf4;
+    --ink-2: #9aa2b6;
     --line: rgba(255, 255, 255, 0.10);
     --line-strong: rgba(255, 255, 255, 0.24);
-    --accent: #9aa8ff;
-    --accent-ink: #111111;
-    --accent-wash: rgba(154, 168, 255, 0.12);
+    --accent: #8ea4ff;
+    --accent-ink: #0b0d13;
+    --accent-wash: rgba(142, 164, 255, 0.13);
     --good-text: #53c556;
     --bad-wash: rgba(220, 60, 61, 0.16);
   }
@@ -38,8 +39,8 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--sans); }
 a { color: var(--accent); }
-h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-h1 { font-size: 34px; line-height: 1.15; }
+h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; }
 h2 { font-size: 22px; margin-top: 40px; }
 p { margin: 8px 0 0; }
 .lead { color: var(--ink-2); max-width: 62ch; }
@@ -48,7 +49,7 @@ p { margin: 8px 0 0; }
 
 /* --- top bar --- */
 .top { display: flex; align-items: center; gap: 28px; padding: 14px 32px; background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
-.brand { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand { font-family: var(--serif); font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
 .beta { font: 600 10px var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 5px; margin-left: 8px; vertical-align: middle; }
 nav { display: flex; gap: 4px; flex: 1; }
 nav a { white-space: nowrap; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-weight: 500; }
