@@ -4,6 +4,8 @@
 
 **Turn an AI's mistakes into tests, then prove each change made it better.**
 
+Website: https://shubhamnish1030.github.io/regrade/
+
 Companies change their AI all the time: a new model, a new instruction, a cheaper
 provider. Most cannot say whether the change helped or quietly broke something.
 Regrade keeps every answer a person has approved as a permanent test. After any
@@ -60,6 +62,8 @@ documents → the AI → answers saved as a run
 3. **Results.** Compare two runs: fixed, newly broken, still wrong.
 4. **Instructions.** Add a rule for a repeated mistake, save a new version, run again.
 
+![Review page: the note, the AI's answer and the form](docs/review.png)
+
 The AI is a plug. Anything that takes a note and returns the four facts fits:
 
 | Models | What they are | Needs |
@@ -75,10 +79,10 @@ git clone https://github.com/Shubhamnish1030/regrade.git
 cd regrade
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/streamlit run app.py
+.venv/bin/python server.py
 ```
 
-Then open http://localhost:8501. The practice models work straight away.
+Then open http://localhost:8000. The practice models work straight away.
 
 For the Groq models, put your key in a file named `.env` in this folder. That
 file is never uploaded to GitHub.
@@ -99,7 +103,9 @@ Claude Opus 5.6 needs 30-day data retention on the account.
 ## Files
 
 ```
-app.py                  the web page
+server.py               the web server (FastAPI)
+web/                    the pages: plain HTML, CSS and JavaScript
+docs/                   the public website
 oyi/make_documents.py   makes the 50 practice notes and their answer key
 oyi/extractors.py       the AIs: practice rules, Groq and Claude
 oyi/grading.py          compares an answer with the approved answer
@@ -108,7 +114,7 @@ data/                   notes, tests, instruction versions, runs
 tests/                  automatic checks: .venv/bin/python -m pytest
 ```
 
-The tests include a full pass through the web page: run, review, run again, compare.
+The tests drive the server through the whole loop: run, review, run again, compare.
 
 ## Not built yet
 
