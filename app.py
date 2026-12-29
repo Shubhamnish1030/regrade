@@ -1,4 +1,4 @@
-"""Own Your Intelligence (beta): turn an AI's mistakes into tests.
+"""Regrade (beta): turn an AI's mistakes into tests.
 
 Start it with:  .venv/bin/streamlit run app.py
 """
@@ -7,7 +7,7 @@ import streamlit as st
 
 from oyi import extractors, grading, store
 
-st.set_page_config(page_title="Own Your Intelligence", layout="wide")
+st.set_page_config(page_title="Regrade", layout="wide")
 
 documents = store.documents()
 tests = store.tests()
@@ -40,9 +40,12 @@ def as_list(text):
 
 # --- sidebar ---------------------------------------------------------------
 
-st.sidebar.title("Own Your Intelligence")
-st.sidebar.caption("Beta. All notes are made-up practice data.")
-page = st.sidebar.radio("Step", ["1. Run the AI", "2. Review answers", "3. Results", "4. Instructions"])
+st.sidebar.title("Regrade")
+st.sidebar.caption("Turn an AI's mistakes into tests. Beta: all notes are made-up practice data.")
+STEPS = ["1. Run the AI", "2. Review answers", "3. Results", "4. Instructions"]
+# A link such as http://localhost:8501/?step=3 opens that step directly.
+linked = st.query_params.get("step", "1")
+page = st.sidebar.radio("Step", STEPS, index=int(linked) - 1 if linked in ("1", "2", "3", "4") else 0)
 st.sidebar.divider()
 st.sidebar.metric("Notes", len(documents))
 st.sidebar.metric("Tests (reviewed notes)", len(tests))
@@ -83,14 +86,33 @@ if page == "1. Run the AI":
         except extractors.RunStopped as stopped:
             st.error(f"Run stopped, nothing was saved. {stopped}")
             st.stop()
+        failed = [a["error"] for a in answers.values() if "error" in a]
+        if len(failed) > len(answers) / 2:
+            st.error(f"Run stopped, nothing was saved. {len(failed)} of {len(answers)} notes got no answer. "
+                     f"First problem: {failed[0]}")
+            st.stop()
         run = store.save_run(model, version, answers)
-        failed = sum(1 for a in answers.values() if "error" in a)
-        st.success(f"Saved {run['id']}." + (f" {failed} notes got no answer." if failed else ""))
+        st.success(f"Saved {run['id']}." + (f" {len(failed)} notes got no answer; you can retry them below." if failed else ""))
         result = grading.score(run, tests)
         if result["percent"] is None:
             st.write("No tests yet. Go to **2. Review answers** to check the AI's work.")
         else:
             st.metric("Score on your tests", f"{result['percent']}%", f"{len(result['passed'])} of {result['total']} correct", delta_color="off")
+
+
+    # Notes that got no answer (for example, a rate limit) can be tried again.
+    for run in store.runs():
+        missing = grading.unanswered(run)
+        if missing and st.button(f"Retry {len(missing)} unanswered notes in {run['id']} ({run['model']})"):
+            text = next(v["text"] for v in versions if v["version"] == run["instructions_version"])
+            try:
+                again = extractors.run(run["model"], text, [d for d in documents if d["id"] in missing])
+            except extractors.RunStopped as stopped:
+                st.error(f"Retry stopped, nothing changed. {stopped}")
+                st.stop()
+            store.add_answers(run, {d: a for d, a in again.items() if "error" not in a})
+            left = len(grading.unanswered(run))
+            st.success(f"{len(missing) - left} notes now have an answer." + (f" {left} still have none." if left else ""))
 
 
 # --- 2. review -------------------------------------------------------------
@@ -172,6 +194,7 @@ elif page == "3. Results":
             "Run": run["id"], "When": run["created"], "Model": run["model"],
             "Instructions": f"v{run['instructions_version']}",
             "Correct": f"{len(result['passed'])} of {result['total']}",
+            "No answer": len(grading.unanswered(run)),
             "Score %": result["percent"],
         })
     st.dataframe(rows, hide_index=True, width="stretch")
@@ -181,7 +204,9 @@ elif page == "3. Results":
         st.info("Do a second run to compare.")
         st.stop()
     col_a, col_b = st.columns(2)
-    before = col_a.selectbox("Before", runs, index=len(runs) - 2, format_func=run_label)
+    # Start with the previous run of the same model, which is the fairest "before".
+    same_model = [i for i, r in enumerate(runs[:-1]) if r["model"] == runs[-1]["model"]]
+    before = col_a.selectbox("Before", runs, index=same_model[-1] if same_model else len(runs) - 2, format_func=run_label)
     after = col_b.selectbox("After", runs, index=len(runs) - 1, format_func=run_label)
     change = grading.compare(before, after, tests)
 

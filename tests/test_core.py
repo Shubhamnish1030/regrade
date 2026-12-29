@@ -51,6 +51,13 @@ def test_compare_sorts_every_test_into_one_group():
     assert change["fixed"] and not change["broke"]
 
 
+def test_unanswered_notes_are_listed_and_can_be_filled_in():
+    run = store.save_run("m", 1, {"note-001": TRUTH["note-001"], "note-002": {"error": "rate limit"}})
+    assert grading.unanswered(run) == ["note-002"]
+    store.add_answers(run, {"note-002": TRUTH["note-002"]})
+    assert grading.unanswered(store.runs()[0]) == []
+
+
 def test_store_round_trip():
     store.save_test("note-001", TRUTH["note-001"], "corrected", "stopped, not current")
     assert store.tests()["note-001"]["expected"] == TRUTH["note-001"]

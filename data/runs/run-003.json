@@ -256,7 +256,18 @@
       "follow_up_days": 60
     },
     "note-017": {
-      "error": "API error 429: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m8p5zbhqe6sb0pn5zgt3kxk7` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requested 1. Please try again in 6s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+      "current_medications": [
+        "levothyroxine",
+        "lisinopril",
+        "omeprazole",
+        "ibuprofen"
+      ],
+      "stopped_medications": [
+        "aspirin",
+        "sertraline"
+      ],
+      "allergies": [],
+      "follow_up_days": 180
     },
     "note-023": {
       "current_medications": [

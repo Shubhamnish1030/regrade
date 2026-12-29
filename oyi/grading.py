@@ -28,6 +28,11 @@ def wrong_fields(answer, expected):
     return [field for field in FIELDS if got[field] != want[field]]
 
 
+def unanswered(run):
+    """Ids of notes where the AI gave no answer at all (for example, a rate limit)."""
+    return sorted(d for d, a in run["answers"].items() if not a or "error" in a)
+
+
 def score(run, tests):
     """Grades one run on every test. A note passes only if all four fields match."""
     passed, failed = [], {}

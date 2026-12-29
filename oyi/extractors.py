@@ -235,12 +235,15 @@ def _groq_run(model, instructions, documents, on_progress):
             raise RunStopped(f"Groq does not know this model: {error.message}") from error
         except groq.APIConnectionError as error:
             raise RunStopped("Could not reach Groq. Check the internet connection.") from error
+        except groq.RateLimitError:
+            return {"error": "Groq's rate limit was reached. Wait a while, then retry."}
         except groq.APIStatusError as error:
             return {"error": f"API error {error.status_code}: {error.message}"}
         except ValueError as error:  # includes JSON that could not be read
             return {"error": f"bad answer: {error}"}
 
-    return _in_parallel(one, documents, on_progress, workers=2)
+    # One at a time: Groq's free plan allows only a few requests per minute.
+    return _in_parallel(one, documents, on_progress, workers=1)
 
 
 # --- one entry point -------------------------------------------------------

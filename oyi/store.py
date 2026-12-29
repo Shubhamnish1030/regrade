@@ -101,3 +101,9 @@ def save_run(model, instructions_version, answers):
     }
     save(RUNS / f"{run['id']}.json", run)
     return run
+
+
+def add_answers(run, answers):
+    """Puts new answers into a saved run (used when retrying notes that got none)."""
+    run["answers"].update(answers)
+    save(RUNS / f"{run['id']}.json", run)
